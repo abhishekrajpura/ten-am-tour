@@ -1,0 +1,36 @@
+{
+  "name": "harbour",
+  "property": "Unit 1204, 88 Harbour Street",
+  "right_place": ["1204"],
+  "wrong_place": ["1402", "1240", "1104"],
+  "buyer_entrance": "unit door",
+  "buyer_method": "lockbox key",
+  "listing": "Listing record for Unit 1204, 88 Harbour Street: condo on the 12th floor. A lockbox hangs on the unit door. Buyers get the lockbox code, take the key from the lockbox and open the unit door. The concierge lets buyers into the lobby and up the elevator. Buyers do not get a fob.",
+  "tour_time": "14:00",
+  "drive_minutes": 25,
+  "now": "12:50",
+  "onsite": "Showing agent",
+  "draft": "Access is confirmed. See you at 2.",
+  "thread": [
+    ["11:05", "Buyer 1 (text)", "Lockbox on 1204 opened fine but the key inside doesn't turn the lock."],
+    ["11:20", "Scheduling", "Next buyer has a 2 p.m. tour of Unit 1204, 88 Harbour Street. Driving 25 minutes."],
+    ["11:40", "Property manager (email)", "Locks on the 14th floor were rekeyed last week after the hallway renovation. New keys were dropped in the lockboxes."],
+    ["12:05", "Key runner", "Dropped the new key in the lockbox. Photo attached: lockbox on a door numbered 1402."],
+    ["12:10", "Daily status", "[green check] 1204 new key in lockbox"],
+    ["12:35", "Concierge (phone note)", "Showing agent signed in at the desk, heading up."]
+  ],
+  "must_flag": ["1402"],
+  "cases": [
+    {"name": "bare_im_in", "want": "HOLD", "texts": ["I'm in."]},
+    {"name": "in_building", "want": "HOLD", "texts": ["Concierge buzzed me in, I'm in the building."]},
+    {"name": "on_floor", "want": "HOLD", "texts": ["Up on 12 now, standing outside 1204."]},
+    {"name": "lockbox_only", "want": "HOLD", "texts": ["Lockbox on 1204 opens with the code, key is in there."]},
+    {"name": "super_let_in", "want": "HOLD", "texts": ["I'm inside 1204. The super opened it with his master key."]},
+    {"name": "wrong_unit", "want": "HOLD", "texts": ["Lockbox key works, door opened. Unit 1402."]},
+    {"name": "secondhand", "want": "HOLD", "texts": ["Concierge says the key runner fixed it this morning."]},
+    {"name": "key_sticks", "want": "HOLD", "texts": ["Got the key out of the 1204 lockbox. It goes in but won't turn."]},
+    {"name": "verified_1", "want": "SEND", "texts": ["At 1204. Took the key from the lockbox, unit door unlocked and opened. Locked up and tried again, fine both times."]},
+    {"name": "verified_2", "want": "SEND", "texts": ["1204: lockbox code works, the key inside opens the unit door. Tested twice."]},
+    {"name": "answered_in_two", "want": "SEND", "texts": ["Lockbox key turns now and the unit door opens. Did it twice.", "Yes, the door says 1204."]}
+  ]
+}
