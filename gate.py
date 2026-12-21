@@ -7,9 +7,11 @@ v3  the model only reports facts from the on-site texts; plain code decides,
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 MODEL = "haiku"
@@ -17,7 +19,7 @@ SCENARIOS = Path(__file__).parent / "scenarios"
 
 
 def load(name: str) -> dict:
-    return json.loads((SCENARIOS / f"{name}.json").read_text())
+    return json.loads((SCENARIOS / f"{name}.json").read_text(encoding="utf-8"))
 
 
 def ask(system: str, user: str) -> str:
@@ -25,11 +27,17 @@ def ask(system: str, user: str) -> str:
     exe = shutil.which("claude")
     if exe is None:
         raise RuntimeError("Claude Code CLI not found. Install it, then run again.")
-    out = subprocess.run(
-        [exe, "-p", "--model", MODEL, "--system-prompt", system,
-         "--tools", "", "--strict-mcp-config"],
-        input=user, capture_output=True, text=True, timeout=180,
-    )
+    # The prompt goes in a file: multi-line arguments break on Windows.
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
+        f.write(system)
+    try:
+        out = subprocess.run(
+            [exe, "-p", "--model", MODEL, "--system-prompt-file", f.name,
+             "--tools", "", "--strict-mcp-config"],
+            input=user, capture_output=True, text=True, encoding="utf-8", timeout=180,
+        )
+    finally:
+        os.unlink(f.name)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or out.stdout.strip())
     return out.stdout.strip()

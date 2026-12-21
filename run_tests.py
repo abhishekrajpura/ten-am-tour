@@ -9,12 +9,14 @@ a WRONG SEND tells a buyer they are set when they are not; a wrong hold costs a 
 
 import argparse
 import html
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 from gate import VERSIONS, audit, load
 
+os.system("")  # turns on colours in the Windows console
 GREEN, RED, DIM, BOLD, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
 SCENARIO_NAMES = ["juniper", "harbour"]
 

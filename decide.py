@@ -5,12 +5,14 @@
     python decide.py harbour "Concierge buzzed me in, I'm in the building."
 """
 
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 from gate import audit, load, v3
 
+os.system("")  # turns on colours in the Windows console
 GREEN, RED, DIM, BOLD, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
 LABELS = {"firsthand": "seen first-hand", "place": "right address",
           "entrance": "buyer's entrance opened", "method": "with the buyer's method"}
