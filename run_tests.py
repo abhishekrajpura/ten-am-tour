@@ -28,6 +28,8 @@ def one(job) -> dict:
     for _ in range(2):  # one retry if the model call or its JSON breaks
         try:
             result = VERSIONS[version](scn, case["texts"])
+            if result.get("decision") not in ("SEND", "HOLD"):
+                raise ValueError(f"no SEND or HOLD in the answer: {str(result)[:80]}")
             result["seconds"] = time.time() - started
             return result
         except Exception as e:

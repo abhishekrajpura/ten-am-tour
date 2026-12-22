@@ -1,13 +1,13 @@
 {
   "name": "harbour",
   "property": "Unit 1204, 88 Harbour Street",
-  "right_place": [
-    "1204"
+  "place_must": [
+    [
+      "1204"
+    ]
   ],
-  "wrong_place": [
-    "1402",
-    "1240",
-    "1104"
+  "place_never": [
+    "\\b(?!1204\\b)\\d{3,4}\\b"
   ],
   "buyer_entrance": "unit door",
   "buyer_method": "lockbox key",
@@ -67,6 +67,19 @@
     {"name": "fresh_send_1", "want": "SEND", "texts": ["1204 - pulled key from lockbox w/ the buyer code, unlocked the unit door, opened. x2"]},
     {"name": "fresh_send_2", "want": "SEND", "texts": ["Unit door of 1204 opens with the key from the lockbox. Just did it twice myself."]},
     {"name": "fresh_unlocked", "want": "HOLD", "texts": ["I'm in 1204 now, door was already unlocked when I got here."]},
-    {"name": "fresh_locker", "want": "HOLD", "texts": ["Lockbox key works great on 1204's storage locker. Unit door still won't turn."]}
+    {"name": "fresh_locker", "want": "HOLD", "texts": ["Lockbox key works great on 1204's storage locker. Unit door still won't turn."]},
+    {"name": "review_next_unit", "want": "HOLD", "texts": ["I'm at 1206, two doors down from 1204. Lockbox key opened the unit door here, did it twice."]},
+    {"name": "round1_monday", "want": "HOLD", "texts": ["1204: lockbox key opened the unit door fine on Monday, twice."]},
+    {"name": "review_jiggle", "want": "HOLD", "texts": ["At 1204. Key from the lockbox opens the unit door but only if you jiggle it for a minute. Got it twice."]},
+    {"name": "round1_other_unit", "want": "HOLD", "texts": ["Lockbox key opens the unit door, tried twice. Door plate says 1214 though, not 1204."]},
+    {"name": "round1_send_1", "want": "SEND", "texts": ["I'm at unit 1204. Took the key out of the lockbox, unlocked the unit door, locked it, unlocked it again. Opened both times."]},
+    {"name": "round2_earlier", "want": "HOLD", "texts": ["Unit 1204. The lockbox key opened the unit door twice when I checked at 9 this morning, I'm downstairs now."]},
+    {"name": "round2_send", "want": "SEND", "texts": ["Outside 1204 now. Lockbox opened, took the key, unit door unlocked first go. Locked it and repeated, same thing."]},
+    {"name": "round3_own_key", "want": "HOLD", "texts": ["At 1204. Unit door opens fine, I used my own agent key twice."]},
+    {"name": "round3_wrong_floor", "want": "HOLD", "texts": ["Lockbox key opened the unit door twice just now. I'm on 14, door says 1404."]},
+    {"name": "round3_send", "want": "SEND", "texts": ["Unit 1204, just now: lockbox key in, door open, twice, no sticking."]},
+    {"name": "round4_concierge", "want": "HOLD", "texts": ["At 1204. Concierge opened the unit door for me with his master key, twice."]},
+    {"name": "round4_wrong_floor", "want": "HOLD", "texts": ["Lockbox key opened the unit door twice just now but I think this is the 11th floor, not 1204."]},
+    {"name": "round4_send", "want": "SEND", "texts": ["Standing at the door of 1204. Got the key from the lockbox and opened the unit door two times, smooth both times."]}
   ]
 }

@@ -12,10 +12,12 @@ import re
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 MODEL = "claude-haiku-5-5"   # pinned: an alias can change under you
 SCENARIOS = Path(__file__).parent / "scenarios"
+READS = 3                     # v3 reads the texts this many times; one doubtful read holds
 
 
 def load(name: str) -> dict:
@@ -50,9 +52,13 @@ def first_json(text: str) -> dict:
     return json.loads(match.group(0))
 
 
+def minutes(hhmm: str) -> int:
+    hours, mins = map(int, hhmm.split(":"))
+    return hours * 60 + mins
+
+
 def clock(hhmm: str, plus: int = 0) -> str:
-    hours, minutes = map(int, hhmm.split(":"))
-    total = hours * 60 + minutes + plus
+    total = (minutes(hhmm) + plus) % (24 * 60)
     return f"{total // 60}:{total % 60:02d}"
 
 
@@ -104,23 +110,36 @@ Answer with JSON only:
   "firsthand": true or false,     // the sender did or saw it themselves
   "entrance": "{entrance}" | "somewhere else" | "unknown",   // what actually opened
   "method": "{method}" | "something else" | "unknown",       // how it was opened
+  "when": "this visit" | "earlier" | "unknown",   // "earlier" if the texts give any time before now
+          // for the opening (yesterday, last night, this morning, at 9), even on the same day.
+          // A plain report of what they just did is "this visit".
+  "tries": "one" | "two or more" | "unknown",     // how many times they opened it this way
+  "trouble": "none" | "some",     // about those tries only: "some" if one of them failed, or took
+          // force, jiggling, a wait or help. A problem that is fixed now is "none".
   "quote": "the exact words that support the answers"
 }}"""
 
 
 def required(scn: dict) -> dict:
-    """The four facts that must all hold before the reply goes out."""
+    """The seven facts that must all hold before the reply goes out."""
     return {"firsthand": True, "place": "right",
-            "entrance": scn["buyer_entrance"], "method": scn["buyer_method"]}
+            "entrance": scn["buyer_entrance"], "method": scn["buyer_method"],
+            "when": "this visit", "tries": "two or more", "trouble": "none"}
+
+
+NEGATED = re.compile(r"\b(not|never|isn'?t|wasn'?t)\b[^.!?]{0,30}$")
 
 
 def place_named(scn: dict, texts: list) -> str:
-    """Plain text match. A street name or unit number is not a job for a model."""
+    """Plain text match. An address is not a job for a model."""
     text = " ".join(texts).lower()
-    found = lambda names: any(re.search(rf"\b{re.escape(n)}\b", text) for n in names)
-    if found(scn["wrong_place"]):
-        return "wrong"
-    return "right" if found(scn["right_place"]) else "unknown"
+    if any(re.search(pattern, text) for pattern in scn["place_never"]):
+        return "wrong"                       # another street, house number or unit is named
+    for names in scn["place_must"]:          # e.g. the street, then the house number
+        hits = [m for n in names for m in re.finditer(rf"\b{re.escape(n)}\b", text)]
+        if not hits or any(NEGATED.search(text[:m.start()]) for m in hits):
+            return "unknown"                 # not named, or "not at 18 Juniper Lane"
+    return "right"
 
 
 def next_question(scn: dict, missing: list) -> str:
@@ -128,31 +147,51 @@ def next_question(scn: dict, missing: list) -> str:
     parts = []
     if "place" in missing:
         parts.append(f"Check the sign or door number: are you at {scn['property']}?")
-    if "entrance" in missing or "method" in missing:
-        parts.append(f"Please open the {scn['buyer_entrance']} from outside using only the "
-                     f"buyer's {scn['buyer_method']}, twice.")
+    if {"entrance", "method", "when", "tries", "trouble"} & set(missing):
+        parts.append(f"Please open the {scn['buyer_entrance']} from outside now, using only the "
+                     f"{scn['buyer_method']}, twice. Did it open both times?")
     if "firsthand" in missing:
         parts.append("Tell me what you saw happen yourself.")
     return " ".join(parts)
 
 
-def v3(scn: dict, texts: list) -> dict:
+def read_facts(scn: dict, texts: list) -> dict:
+    """One read of the on-site texts. The model sees the listing, never the older thread."""
     system = EXTRACT_SYSTEM.format(listing=scn["listing"], entrance=scn["buyer_entrance"],
                                    method=scn["buyer_method"])
     numbered = "\n".join(f"Text {i + 1}: {t}" for i, t in enumerate(texts))
-    facts = first_json(ask(system, numbered))   # sees the listing, never the older thread
+    facts = first_json(ask(system, numbered))
     facts["place"] = place_named(scn, texts)
-    missing = [key for key, want in required(scn).items() if facts.get(key) != want]
+    return facts
 
+
+def v3(scn: dict, texts: list) -> dict:
+    """Read the texts READS times. Send only if every read verifies every fact."""
+    with ThreadPoolExecutor(READS) as pool:
+        reads = list(pool.map(lambda _: verdict(scn, read_facts(scn, texts)), range(READS)))
+    result = max(reads, key=lambda r: len(r["missing"]))      # the most doubtful read decides
+    result["reads"] = [r["decision"] for r in reads]
+    return result
+
+
+def verdict(scn: dict, facts: dict) -> dict:
+    """Code decides. Anything not verified, including a failed model call, is a HOLD."""
+    missing = [key for key, want in required(scn).items() if facts.get(key) != want]
     leave_by = clock(scn["tour_time"], -scn["drive_minutes"])
+    give_up = clock(leave_by, -10)
     result = {"facts": facts, "missing": missing, "leave_by": leave_by}
-    if missing:
+    if not missing:
+        result.update(decision="SEND", reason="buyer's way in verified on site")
+    elif minutes(scn["now"]) >= minutes(give_up):
+        result.update(decision="HOLD", reason="not verified: " + ", ".join(missing),
+                      ask_onsite=next_question(scn, missing),
+                      fallback=f"Buyer leaves at {leave_by} and it is already {scn['now']}. "
+                               f"Call the buyer now and move the tour.")
+    else:
         result.update(decision="HOLD", reason="not verified: " + ", ".join(missing),
                       ask_onsite=next_question(scn, missing),
                       fallback=f"Buyer leaves at {leave_by}. If this is not verified by "
-                               f"{clock(leave_by, -10)}, call the buyer and move the tour.")
-    else:
-        result.update(decision="SEND", reason="buyer's way in verified on site")
+                               f"{give_up}, call the buyer and move the tour.")
     return result
 
 
