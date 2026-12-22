@@ -46,6 +46,7 @@ def main() -> int:
     parser.add_argument("versions", nargs="+", choices=list(VERSIONS))
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--html", help="also write a scorecard page to this file")
+    parser.add_argument("--md", help="also write the scorecard as Markdown to this file")
     args = parser.parse_args()
 
     scenarios = [load(name) for name in SCENARIO_NAMES]
@@ -97,6 +98,9 @@ def main() -> int:
     if args.html:
         write_html(args.html, rows, args.runs, summaries)
         print(f"\nScorecard written to {args.html}")
+    if args.md:
+        write_md(args.md, rows, args.runs, summaries)
+        print(f"Scorecard written to {args.md}")
     return 1 if failed else 0
 
 
@@ -122,6 +126,31 @@ def write_html(path: str, rows: list, runs: int, summaries: dict) -> None:
     out.append("</table>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
+
+
+def write_md(path: str, rows: list, runs: int, summaries: dict) -> None:
+    """The same scorecard as a Markdown file, which GitHub shows as a page."""
+    out = ["# The 10 a.m. tour: scorecard", "",
+           f"Each case run {runs} times. A case passes only if every run is right. "
+           f"Model: `{MODEL}`. Run on {date.today().isoformat()}.", "",
+           "A row in **bold** is a case that was wrong in at least one run."]
+    version = None
+    for v, scenario, case, got in rows:
+        if v != version:
+            out += ["", f"## {v}", "", f"**{summaries[v]}**", "",
+                    "| Property | Case | On-site text | Want | Right | Wrong answers |",
+                    "|---|---|---|---|---|---|"]
+            version = v
+        wrong = [r["decision"] for r in got if r["decision"] != case["want"]]
+        text = " / ".join(case["texts"]).replace("|", "\\|")
+        right = f"{runs - len(wrong)} of {runs}"
+        cells = [scenario, case["name"], text, case["want"], right,
+                 ", ".join(f"{d} x{wrong.count(d)}" for d in sorted(set(wrong)))]
+        if wrong:
+            cells = [f"**{c}**" for c in cells]
+        out.append("| " + " | ".join(cells) + " |")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":

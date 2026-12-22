@@ -64,7 +64,7 @@ python run_tests.py v1 v2 v3 --runs 5
 ```
 
 ```bash
-python run_tests.py v3 --runs 10 --html report.html
+python run_tests.py v3 --runs 10 --md RESULTS.md --html report.html
 ```
 
 Every case is run several times, because one pass proves little with a model. A case
@@ -88,7 +88,8 @@ said about which door or how.
 Ten of the 40 cases (`fresh_*`) were written after the last fix and never used to
 tune a prompt. v3 passed all ten on the first run.
 
-Full run-by-run grid: [report.html](report.html).
+Full run-by-run grid: [RESULTS.md](RESULTS.md). The same grid as a web page is in
+`report.html`.
 
 ## What went wrong on the way
 
