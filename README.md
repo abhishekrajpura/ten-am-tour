@@ -1,8 +1,5 @@
 # The 10 a.m. tour
-
-An AI send gate for one ops decision: a buyer is about to drive to a home tour, and a
-reply saying **"We've confirmed access. You're all set"** is sitting in drafts.
-Should it go out?
+A send gate for the 10 a.m. tour: the model reports facts, code decides.
 
 The scenario comes from Ben Booi's Opendoor Ops AI hiring page. The field coordinator
 texts "I'm in." A minute later: "I'm in the yard. Still working on the front door."
