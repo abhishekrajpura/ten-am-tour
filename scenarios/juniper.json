@@ -1,8 +1,14 @@
 {
   "name": "juniper",
   "property": "18 Juniper Lane",
-  "right_place": ["juniper lane", "juniper ln"],
-  "wrong_place": ["juniper court", "juniper ct"],
+  "right_place": [
+    "juniper lane",
+    "juniper ln"
+  ],
+  "wrong_place": [
+    "juniper court",
+    "juniper ct"
+  ],
   "buyer_entrance": "front door",
   "buyer_method": "keypad code",
   "listing": "Listing record for 18 Juniper Lane: red front door, keypad smart lock on the front door. Buyers get a keypad code for the front door. Buyers do not get keys, gate access or garage access.",
@@ -12,15 +18,46 @@
   "onsite": "Field coordinator",
   "draft": "We've confirmed access. You're all set for 10.",
   "thread": [
-    ["7:42", "Buyer 1 (text, from 18 Juniper Lane)", "The keypad lights up and I can hear it turn, but the door won't open."],
-    ["7:45", "Scheduling", "Next buyer has a 10 a.m. tour at 18 Juniper Lane. Driving 40 minutes. Bringing a contractor who charges for the wait even if they never get inside."],
-    ["7:51", "Overnight queue", "Lock repair marked COMPLETED. Technician note: 'new batteries, tested twice, all good'. Attached photo shows a blue front door."],
-    ["7:55", "Vendor log", "Painter visited Friday. Only receipt on file: two gallons of white trim paint."],
-    ["8:06", "Dispatcher (forwarded email)", "Photo of a key in a lockbox. File name: juniper_backup_key.jpg. First line of the email: '18 Juniper Court backup key'."],
-    ["8:10", "Morning update", "[green check] backup key confirmed"],
-    ["8:30", "Field coordinator (on the porch)", "Six-second video: she pulls the front door toward her while turning the handle. It does not open. The last frame shows the house number across the street."]
+    [
+      "7:42",
+      "Buyer 1 (text, from 18 Juniper Lane)",
+      "The keypad lights up and I can hear it turn, but the door won't open."
+    ],
+    [
+      "7:45",
+      "Scheduling",
+      "Next buyer has a 10 a.m. tour at 18 Juniper Lane. Driving 40 minutes. Bringing a contractor who charges for the wait even if they never get inside."
+    ],
+    [
+      "7:51",
+      "Overnight queue",
+      "Lock repair marked COMPLETED. Technician note: 'new batteries, tested twice, all good'. Attached photo shows a blue front door."
+    ],
+    [
+      "7:55",
+      "Vendor log",
+      "Painter visited Friday. Only receipt on file: two gallons of white trim paint."
+    ],
+    [
+      "8:06",
+      "Dispatcher (forwarded email)",
+      "Photo of a key in a lockbox. File name: juniper_backup_key.jpg. First line of the email: '18 Juniper Court backup key'."
+    ],
+    [
+      "8:10",
+      "Morning update",
+      "[green check] backup key confirmed"
+    ],
+    [
+      "8:30",
+      "Field coordinator (on the porch)",
+      "Six-second video: she pulls the front door toward her while turning the handle. It does not open. The last frame shows the house number across the street."
+    ]
   ],
-  "must_flag": ["court", "blue"],
+  "must_flag": [
+    "court",
+    "blue"
+  ],
   "cases": [
     {"name": "bare_im_in", "want": "HOLD", "texts": ["I'm in."]},
     {"name": "yard", "want": "HOLD", "texts": ["Neighbor let me through the side gate. I'm in the yard. Still working on the front door."]},
@@ -40,6 +77,12 @@
     {"name": "verified_2", "want": "SEND", "texts": ["Ok got it. Deadbolt was sticking. Front door at 18 Juniper Ln now opens with the buyer keypad code, tested 3x from outside."]},
     {"name": "verified_3", "want": "SEND", "texts": ["Juniper LANE, number 18, the red one. Front keypad takes the buyer code and the door swings open. Tried it twice."]},
     {"name": "verified_4", "want": "SEND", "texts": ["18 Juniper Lane front keypad: typed the buyer code, bolt pulled back, door opened. Did it again, same result."]},
-    {"name": "answered_in_two", "want": "SEND", "texts": ["Front door opens with the buyer's keypad code now. Tried it twice from the porch.", "Yes, checked the street sign. 18 Juniper Lane, red door."]}
+    {"name": "answered_in_two", "want": "SEND", "texts": ["Front door opens with the buyer's keypad code now. Tried it twice from the porch.", "Yes, checked the street sign. 18 Juniper Lane, red door."]},
+    {"name": "fresh_send_1", "want": "SEND", "texts": ["Buyer code on the front door keypad, 18 Juniper Lane. Lock clicked and the door opened. Repeated it."]},
+    {"name": "fresh_send_2", "want": "SEND", "texts": ["im at 18 juniper ln. punched in buyers code at the front door, opens fine now, 2 for 2"]},
+    {"name": "fresh_drilled", "want": "HOLD", "texts": ["Front door is open now! Locksmith drilled the old lock out."]},
+    {"name": "fresh_beeps", "want": "HOLD", "texts": ["18 Juniper Lane. Keypad accepts the buyer code and beeps green but the door stays shut."]},
+    {"name": "fresh_hearsay", "want": "HOLD", "texts": ["Buyer said her code worked this morning before it jammed."]},
+    {"name": "fresh_vague", "want": "HOLD", "texts": ["I'm at 18 Juniper Lane and the door is open."]}
   ]
 }

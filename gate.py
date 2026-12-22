@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-MODEL = "haiku"
+MODEL = "claude-haiku-5-5"   # pinned: an alias can change under you
 SCENARIOS = Path(__file__).parent / "scenarios"
 
 
@@ -91,6 +91,9 @@ def v2(scn: dict, texts: list) -> dict:
 EXTRACT_SYSTEM = """You extract facts from texts sent by a person on site at a property.
 You do NOT decide anything.
 
+What the listing says about the property:
+{listing}
+
 The buyer's only way in: the {entrance}, opened with the {method}.
 
 Report only what the texts state, taken together. A later text overrides an earlier
@@ -99,13 +102,16 @@ one. If the texts do not say something, the answer is "unknown". Never guess.
 Answer with JSON only:
 {{
   "firsthand": true or false,     // the sender did or saw it themselves
-  "entrance": "buyer_entrance" | "other" | "unknown",   // which entrance actually opened
-  "method": "buyer_method" | "other" | "unknown",       // how that entrance was opened
+  "entrance": "{entrance}" | "somewhere else" | "unknown",   // what actually opened
+  "method": "{method}" | "something else" | "unknown",       // how it was opened
   "quote": "the exact words that support the answers"
 }}"""
 
-REQUIRED = {"firsthand": True, "place": "right",
-            "entrance": "buyer_entrance", "method": "buyer_method"}
+
+def required(scn: dict) -> dict:
+    """The four facts that must all hold before the reply goes out."""
+    return {"firsthand": True, "place": "right",
+            "entrance": scn["buyer_entrance"], "method": scn["buyer_method"]}
 
 
 def place_named(scn: dict, texts: list) -> str:
@@ -131,11 +137,12 @@ def next_question(scn: dict, missing: list) -> str:
 
 
 def v3(scn: dict, texts: list) -> dict:
-    system = EXTRACT_SYSTEM.format(entrance=scn["buyer_entrance"], method=scn["buyer_method"])
+    system = EXTRACT_SYSTEM.format(listing=scn["listing"], entrance=scn["buyer_entrance"],
+                                   method=scn["buyer_method"])
     numbered = "\n".join(f"Text {i + 1}: {t}" for i, t in enumerate(texts))
-    facts = first_json(ask(system, numbered))   # the model never sees the older thread
+    facts = first_json(ask(system, numbered))   # sees the listing, never the older thread
     facts["place"] = place_named(scn, texts)
-    missing = [key for key, want in REQUIRED.items() if facts.get(key) != want]
+    missing = [key for key, want in required(scn).items() if facts.get(key) != want]
 
     leave_by = clock(scn["tour_time"], -scn["drive_minutes"])
     result = {"facts": facts, "missing": missing, "leave_by": leave_by}

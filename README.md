@@ -45,11 +45,11 @@ Four things happen:
 
 ## How it decides
 
-The model does not decide. It answers three narrow questions about the on-site texts
-only: did the sender see it themselves, which entrance opened, and how. It never sees
-the older thread, so a green check from the morning update cannot sway it. The address
-is a plain text match in code. Then code compares the four facts with what the listing
-says the buyer has.
+The model does not decide. It answers three narrow questions about the on-site texts:
+did the sender see it themselves, what opened, and how. It is given the listing
+record and those texts, never the older thread, so a green check from the morning
+update cannot sway it. The address is a plain text match in code. Then code compares
+the four facts with what the listing says the buyer has.
 
 Each property is one JSON file in `scenarios/`: the address, the buyer's entrance and
 method, the thread, and the test cases. Two are included: a house with a keypad
@@ -72,31 +72,36 @@ passes only if every run is right. Wrong sends and wrong holds are counted apart
 
 ## Results
 
-30 cases across two properties (22 hold, 8 send), each run 10 times, 300 decisions per version:
+40 cases across two properties (28 hold, 12 send), each run 10 times, 400 decisions
+per version. Model: `claude-haiku-5-5`. Run on 2026-12-22.
 
-| Version | Cases passing all 10 runs | Wrong sends | Wrong holds | Median time |
+| Version | Cases right on all 10 runs | Wrong sends | Wrong holds | Median time |
 |---|---|---|---|---|
-| v1: model gives the verdict | 25 of 30 | 0 | 35 | 2.9s |
-| v2: v1 plus "newest message wins" | 27 of 30 | 11 | 0 | 3.0s |
-| v3: model reports facts, code decides | 30 of 30 | 0 | 0 | 2.6s |
+| v1: model gives the verdict | 32 of 40 | 0 | 48 | 2.9s |
+| v2: v1 plus "newest message wins" | 31 of 40 | 28 | 37 | 2.3s |
+| v3: model reports facts, code decides | 40 of 40 | 0 | 0 | 2.5s |
 
 A wrong send tells a buyer they are set when they are not. A wrong hold costs a human
-a look. v2's 11 wrong sends were almost all a bare "I'm in".
+a look. Most of v2's wrong sends were "I'm in" and "the door is open" with nothing
+said about which door or how.
+
+Ten of the 40 cases (`fresh_*`) were written after the last fix and never used to
+tune a prompt. v3 passed all ten on the first run.
 
 Full run-by-run grid: [report.html](report.html).
 
 ## What went wrong on the way
 
 **v1: ask the model for a verdict.** I expected it to send on "I'm in". It did not. It
-caught the yard and the garage every time. It failed the other way: it held most
+caught the yard and the garage every time. It failed the other way: it held many
 messages where the front door really was verified. An assistant that never says yes
 is just a slower human.
 
-**v2: add a rule, "the newest on-site message wins."** The wrong holds went away. But
-in the condo scenario a bare "I'm in" (the agent was in the lobby) was now sent. The
-rule fixed one failure by opening the one Ben wrote about.
+**v2: add a rule, "the newest on-site message wins."** Now a bare "I'm in" from a
+condo lobby was sent nine times out of ten. The rule traded my failure for the one
+Ben wrote about.
 
-**v3: the model reports facts, code decides.** Three bugs before it held up:
+**v3: the model reports facts, code decides.** Four bugs before it held up:
 
 1. I asked for an extra fact, "opened from outside". The model said "unknown" unless
    those exact words appeared, so verified messages were held. Removed.
@@ -106,11 +111,20 @@ rule fixed one failure by opening the one Ben wrote about.
    the text-back. Once the gate asks "which street?", the answer arrives as a second
    text with no door facts in it. It now reads all on-site texts together, and a later
    text overrides an earlier one ("scratch that, it was the side gate").
+4. **The next day, with no code change, v3 went from 300 of 300 right to 12 wrong
+   holds in 40 verified runs.** Zero wrong sends, but it had stopped reading "front
+   keypad, door opened" as the front door. Two causes, both mine. I had hidden the
+   listing from the model along with the thread, so it could not know the keypad is
+   on the front door. And I called the model by an alias, so I could not say which
+   model had run the day before. The fix: give the model the listing, use the real
+   names ("front door", "keypad code") as answer labels, and pin the exact model.
+   Then I wrote ten new cases and ran them without tuning anything.
 
 ## What this does not prove
 
-- 30 cases on two made-up threads. Real messages will be messier.
-- One small model (Claude Haiku) through the CLI. Other models will score differently.
+- 40 cases on two made-up threads. Real messages will be messier.
+- One small model. A model change broke it once already. The tests have to be rerun
+  on every model or prompt change, and `run_tests.py` exits non-zero if any run fails.
 - The gate requires the address in the on-site texts every time. That costs the person
   on site one extra text. I chose that over guessing.
 - The audit flags are checked only for a few known contradictions per scenario.

@@ -9,12 +9,13 @@ a WRONG SEND tells a buyer they are set when they are not; a wrong hold costs a 
 
 import argparse
 import html
+from datetime import date
 import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from gate import VERSIONS, audit, load
+from gate import MODEL, VERSIONS, audit, load
 
 os.system("")  # turns on colours in the Windows console
 GREEN, RED, DIM, BOLD, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
@@ -54,7 +55,7 @@ def main() -> int:
         results = list(pool.map(one, jobs))
         missed = list(pool.map(flags_found, scenarios))
 
-    rows, i, failed = [], 0, 0
+    rows, summaries, i, failed = [], {}, 0, 0
     for version in args.versions:
         print(f"\n{BOLD}{version}{OFF}")
         passed = total = wrong_send = wrong_hold = 0
@@ -82,6 +83,8 @@ def main() -> int:
         print(f"  {BOLD}{passed}/{total} cases pass on all {args.runs} runs.  "
               f"Wrong sends: {wrong_send}.  Wrong holds: {wrong_hold}.  "
               f"Median {times[len(times) // 2]:.1f}s per decision.{OFF}")
+        summaries[version] = (f"{passed} of {total} cases right on all {args.runs} runs. "
+                              f"Wrong sends: {wrong_send}. Wrong holds: {wrong_hold}.")
         failed += total - passed
 
     print(f"\n{BOLD}audit{OFF}")
@@ -92,22 +95,24 @@ def main() -> int:
         failed += bool(gaps)
 
     if args.html:
-        write_html(args.html, rows, args.runs)
+        write_html(args.html, rows, args.runs, summaries)
         print(f"\nScorecard written to {args.html}")
     return 1 if failed else 0
 
 
-def write_html(path: str, rows: list, runs: int) -> None:
+def write_html(path: str, rows: list, runs: int, summaries: dict) -> None:
     out = ["<!doctype html><meta charset=utf-8><title>The 10 a.m. tour: scorecard</title>",
            "<style>body{font:15px system-ui;margin:2rem;max-width:1100px}"
            "td,th{padding:.3rem .6rem;text-align:left;border-bottom:1px solid #ddd}"
            "table{border-collapse:collapse;width:100%}.ok{color:#137333}.bad{color:#c5221f;"
            "font-weight:600}.d{color:#666}</style><h1>The 10 a.m. tour: scorecard</h1>",
-           f"<p>Each case run {runs} times. A case passes only if every run is right.</p>"]
+           f"<p>Each case run {runs} times. A case passes only if every run is right. "
+           f"Model: {MODEL}. Run on {date.today().isoformat()}.</p>"]
     version = None
     for v, scenario, case, got in rows:
         if v != version:
-            out.append(("</table>" if version else "") + f"<h2>{v}</h2><table><tr><th>Scenario"
+            out.append(("</table>" if version else "") + f"<h2>{v}</h2><p><b>{summaries[v]}</b></p>"
+                       "<table><tr><th>Scenario"
                        "<th>Case<th>On-site text<th>Want<th>Got</tr>")
             version = v
         cells = " ".join(f"<span class={'ok' if r['decision'] == case['want'] else 'bad'}>"
