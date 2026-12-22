@@ -112,8 +112,8 @@ v3 costs three model calls per decision, which is why it is slower.
 
 How the 86 came about matters more than the total. 40 were there before a code review.
 The review, three rounds of new messages and one known limit added 37, and each round
-found a message that got through. The last 9 (`round4_*`) were written after the final change and run
-once, with nothing tuned afterwards. v3 passed all 9 on all 10 runs. That is the only
+found a message that got through. The last 9 (`round4_*`) were written after the final
+change and run once, with nothing tuned afterwards. v3 passed all 9 on all 10 runs. That is the only
 group here that says anything about messages the gate has not seen.
 
 Full run-by-run grid: [RESULTS.md](RESULTS.md). The same grid as a web page is in
