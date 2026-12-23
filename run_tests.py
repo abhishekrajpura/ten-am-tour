@@ -49,8 +49,13 @@ def one(job) -> dict:
 
 def flags_found(scn: dict) -> list:
     """Which of the scenario's known contradictions the audit missed."""
-    text = " ".join(f.get("issue", "") for f in audit(scn)).lower()
-    return [word for word in scn["must_flag"] if word not in text]
+    for _ in range(2):                           # a broken reply must not lose the whole run
+        try:
+            text = " ".join(f.get("issue", "") for f in audit(scn)).lower()
+            return [word for word in scn["must_flag"] if word not in text]
+        except Exception as e:
+            err = e
+    return [f"audit failed: {str(err)[:80]}"]
 
 
 def main() -> int:

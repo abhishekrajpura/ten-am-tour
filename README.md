@@ -12,15 +12,21 @@ python decide.py juniper "I'm in." "Neighbor let me through the side gate. I'm i
 
 ```
 18 Juniper Lane  tour 10:00, now 8:47
+  Field coordinator: "I'm in."
+  Field coordinator: "Neighbor let me through the side gate. I'm in the yard. Still working on the front door."
+  Draft to buyer: "We've confirmed access. You're all set for 10."
 
-DECISION   HOLD   reads: HOLD  HOLD  HOLD
+DECISION   HOLD  8.4s   reads: HOLD  HOLD  HOLD
    yes  seen first-hand
-   no   right address  (unknown)
-   no   buyer's entrance opened  (somewhere else)
-   no   with the buyer's method  (something else)
+   no   right address named  (unknown)
+   yes  sender is there
+   yes  no doubt voiced
+   yes  at the buyer's entrance
+   no   with the buyer's method  (unknown)
    yes  on this visit
-   no   at least twice  (unknown)
-   no   no failed or forced tries  (some)
+   no   at least twice  (none)
+   no   no failed or forced tries  (unknown)
+   --   second look not needed, already a hold
 
 TEXT BACK  Check the sign or door number: are you at 18 Juniper Lane? Please open the
            front door from outside now, using only the buyer's keypad code, twice. Did
@@ -29,24 +35,25 @@ CLOCK      Buyer leaves at 9:20. If this is not verified by 9:10, call the buyer
            move the tour.
 
 FLAGS FOR A HUMAN (older messages that do not add up)
-   7:42 7:51 The buyer reports the door won't open, but the repair is marked COMPLETED
-         as 'all good' based only on a technician note, with no on-site confirmation.
-   7:51  The attached photo shows a blue front door, but the listing says the front
-         door is red.
-   8:06  The forwarded email says '18 Juniper Court' rather than Lane, and the
-         attachment is a lockbox photo that doesn't show this door's access works.
-   8:10  'Backup key confirmed' is marked green from the lockbox photo alone, and no
-         one on site has verified that the key opens the door.
-   8:10 8:30 The 8:30 porch video shows the door won't open, contradicting the 8:10
-         green check, and the draft reply 'We've confirmed access' relies on that
-         unverified check.
+   7:51 7:42 8:30 The lock repair is marked COMPLETED and 'all good', but the buyer
+         reported the door not opening at 7:42 and the field coordinator confirmed it
+         still won't open at 8:30.
+   7:51  The repair photo shows a blue front door, while the listing says red, so the
+         photo may be from another property.
+   8:06  The backup key email says '18 Juniper Court', not Juniper Lane, and the key
+         photo is not proof that the key opens this door.
+   8:10 8:30 Backup key is marked confirmed with no one on site testing it, and the
+         8:30 porch video shows the door still does not open.
+   8:30  The draft reply 'We've confirmed access. You're all set for 10.' is
+         contradicted by the 8:30 porch video, so it should not be sent.
 ```
 
 Four things happen:
 
 1. **Decision.** The reply goes out only if someone on site says, first-hand, that the
-   buyer's own way in works at the right address, on this visit, twice, with no forcing.
-   Everything else is a hold. So is a model call that fails.
+   buyer's own way in works at the right address, on this visit, twice, with no forcing,
+   and two stronger models find no reason to doubt it. Everything else is a hold. So is a
+   model call that fails.
 2. **Text back.** A hold comes with the exact question to send the person on site.
 3. **Clock.** A hold is not free. The card says when the buyer leaves home and when
    to give up and move the tour.
@@ -55,15 +62,18 @@ Four things happen:
 
 ## How it decides
 
-The model does not decide. It answers six narrow questions about the on-site texts:
-did the sender see it themselves, what opened, how, when, how many times, and was
-there any trouble. It is given the listing record and those texts, never the older
-thread, so a green check from the morning update cannot sway it. The address is a
-plain text match in code: the street and the number must both be there, and any other
-street, house number or unit in the texts is a hold. Then code compares the seven
-facts with what the listing says the buyer has.
+The first model does not decide. It lists every try the texts describe: who did it, which
+door, with what, when, and what happened. It also says where the sender is and whether
+they sound unsure. It is given the listing record and those texts, never the older thread,
+so a green check from the morning update cannot sway it.
 
-Each message is read three times. If any one read is unsure, the answer is a hold.
+Code does the rest. It counts the tries that are right in every way. It checks the address
+as a text match: number and street (or the unit) must be named together, "next door to 18
+Juniper Lane" does not count, and any other address in the texts is a hold.
+
+Each message is read three times. If any one read is unsure, the answer is a hold. If all
+three say yes, two stronger models, different from each other, get one job: find a reason
+to hold. Either one can stop a yes. Neither can turn a hold into one.
 
 Each property is one JSON file in `scenarios/`: the address, the buyer's entrance and
 method, the thread, and the test cases. Two are included: a house with a keypad
@@ -78,46 +88,66 @@ python run_tests.py v1 v2 v3 --runs 5
 ```
 
 ```bash
-python run_tests.py v3 --runs 10 --md RESULTS.md --html report.html
+python run_tests.py v1 v2 v3 --runs 10 --md RESULTS.md --html report.html
 ```
+
+```bash
+python run_tests.py v3 --runs 3 --fresh
+```
+
+The last one runs the 943 messages in `fresh/` and can take an hour.
 
 Every case is run several times, because one pass proves little with a model. A case
 passes only if every run is right. Wrong sends and wrong holds are counted apart.
 
 ## Results
 
-86 messages across two properties (63 should hold, 23 should send), each run 10 times,
-860 decisions per version. Model: `claude-haiku-5-5`. Run on 2026-12-22.
+**My own messages.** 97 messages across two properties (71 should hold, 26 should send),
+each run 10 times, 970 decisions per version. All of them were used while building.
+Run on 2026-12-23. The first model is `claude-haiku-5-5`. The two checkers are
+`claude-opus-5-6` and `claude-sonnet-5-6`.
 
 | Version | Cases right on all 10 runs | Wrong sends | Wrong holds | Median time |
 |---|---|---|---|---|
-| v1: model gives the verdict | 69 of 86 | 1 | 112 | 3.0s |
-| v2: v1 plus "newest message wins" | 60 of 86 | 50 | 102 | 2.4s |
-| v3: model reports facts, code decides | 83 of 86 | 1 | 11 | 5.1s |
+| v1: model gives the verdict | 78 of 97 | 6 | 119 | 3.2s |
+| v2: v1 plus "newest message wins" | 70 of 97 | 53 | 88 | 2.9s |
+| v3: model reports facts, code decides | 94 of 97 | 0 | 13 | 9.7s |
 
-A wrong send tells a buyer they are set when they are not. A wrong hold costs a human
-a look.
+A wrong send tells a buyer they are set when they are not. A wrong hold costs a human a look.
 
-v3 is not perfect, and the three misses are in the scorecard:
+**Messages the gate had never seen.** This is the number that matters. Two models
+wrote 17 batches from the plain rules, without seeing the code, and were told to make the
+holds look as close to a yes as they could. Each batch ran three times. What it broke, I
+fixed before the next one.
 
-- **One wrong send in 630.** "Sam is at 18 Juniper Lane and says the front door opened
-  twice with the buyer code" went out once in ten runs. That is hearsay, and all three
-  reads called it first-hand.
-- **Ten wrong holds on one message, by design.** "Sorry, first I went to 18 Juniper
-  Court. Now at 18 Juniper Lane..." is held every time, because the address check
-  holds whenever a second address appears. The cost is one extra text.
-- **One wrong hold** on a verified message, once in ten runs.
+| Version at the time | Batches | Messages | Wrong sends, first run | Wrong holds, first run |
+|---|---|---|---|---|
+| Small model alone | 01 to 05 | 275 | 35 in 588 | 19 in 237 |
+| Plus one stronger model that looks for doubt | 06 to 12 | 389 | 9 in 831 | 34 in 336 |
+| Swapped it for a stronger one | 13 and 14 | 112 | 0 in 240 | 2 in 96 |
+| Final: both of them have to agree | 15 to 17 | 167 | **0 in 357** | 12 in 144 |
 
-v3 costs three model calls per decision, which is why it is slower.
+Those 0 in 357 are 119 different messages, three runs each. That does not mean zero. With
+119 messages the true rate could still be 2 or 3 in a hundred on messages this tricky.
+The 12 wrong holds are four messages that mention a second address, held by design.
 
-How the 86 came about matters more than the total. 40 were there before a code review.
-The review, three rounds of new messages and one known limit added 37, and each round
-found a message that got through. The last 9 (`round4_*`) were written after the final
-change and run once, with nothing tuned afterwards. v3 passed all 9 on all 10 runs. That is the only
-group here that says anything about messages the gate has not seen.
+All 943 again on the final version, one run each: 922 of 943 right,
+0 wrong sends, 21 wrong holds. Most of these had been used for fixes by then, so
+this shows nothing broke along the way. It is not a second proof.
 
-Full run-by-run grid: [RESULTS.md](RESULTS.md). The same grid as a web page is in
-`report.html`.
+What v3 still gets wrong is all in one direction, holding a message that was fine:
+
+- **A second address anywhere in the texts**, even "sorry, typo, 18 not 16" or "parked on
+  Mill Road". By design. A misspelt street name is held too.
+- **Results told out of order**, such as "2 for 2!!" first and the door two texts later.
+  The small model sometimes loses count.
+
+Every label was checked before its batch ran. 9 of 952 messages were dropped because a
+careful person could argue either way, such as a dead keypad fixed before two clean opens.
+
+Every message and every answer: [RESULTS.md](RESULTS.md) for mine,
+[fresh/RESULTS.md](fresh/RESULTS.md) for the 17 batches. `report.html` shows the first as
+a web page.
 
 ## What went wrong on the way
 
@@ -127,10 +157,10 @@ messages where the front door really was verified. An assistant that never says 
 is just a slower human.
 
 **v2: add a rule, "the newest on-site message wins."** Now a bare "I'm in" from a
-condo lobby was sent nine times out of ten. The rule traded my failure for the one
+condo lobby was sent eight times out of ten. The rule traded my failure for the one
 Ben wrote about.
 
-**v3: the model reports facts, code decides.** Six rounds of bugs so far:
+**v3: the model reports facts, code decides.** Nine rounds of bugs so far:
 
 1. I asked for an extra fact, "opened from outside". The model said "unknown" unless
    those exact words appeared, so verified messages were held. Removed.
@@ -165,32 +195,52 @@ Ben wrote about.
    One question about "every try" got a different answer on each run, so it became
    two plain ones. One read of a message could flip, so there are now three reads and
    any doubt holds. And the method is named in full, "buyer's keypad code", so a
-   master code is something else. The fourth round passed untouched. The colleague's
-   report still gets through one time in ten, and I left it in the results.
+   master code is something else. The fourth round passed untouched, and I
+   published "one wrong send in 630".
+7. **That number was flattering, because I had written the test.** I checked it again from
+   a fresh clone with eleven new messages about the address. "I'm next door to 18 Juniper
+   Lane" went out five times in five. So did "18 Maple Lane" when 18 Juniper Lane was named
+   too, and unit 1204 in the wrong building. The check looked for a street and a number
+   anywhere in the text, so "Juniper Lane... finished at 10:18" passed. It also held real
+   ones because of a lockbox code. The fix: number and street must stand together, clock
+   times and codes are ignored, and the model says separately where the sender is.
+8. **So I stopped writing the test.** Two models wrote the messages. The first batch
+   got 12 wrong sends in 117. Counting tries in code instead of asking "how many?" fixed
+   most of them. What was left were texts where the second message changes the first: "we"
+   turns out to be Dana, or the report is a to-do list. A better prompt did not fix those.
+   A second, stronger model that only looks for a reason to hold did.
+9. **A clean first run was still not enough.** Two batches went through with 0 wrong sends in
+   240. Then I ran all 776 messages again and got 9, from four messages. One of them, a plan
+   written like a report, had held on its first run. Another counted beeps: "two beeps, and
+   it opened. Two out of two." So a yes now needs two different models to find nothing wrong,
+   not one. After that: 167 new messages, 0 wrong sends in 357.
 
 ## What this does not prove
 
-- 86 messages on two made-up threads, all written by me. Every round of new ones found
-  a failure until the last. Real messages will find more.
+- Every message is made up, by me or by a model, on two properties. Real ones will find more.
+- The two models that check a yes are also the two that wrote the batches. They wrote the
+  messages without seeing the code, but they may share blind spots with it.
 - Reading free text does not get to zero wrong sends. The better design is to stop
   relying on it for the yes: the text-back is already a closed question, and the next
   step is a one-tap answer on the porch that code can read without a model. Free text
   would then only ever lead to a hold or a question.
 - "Twice, with no forcing" is my rule, not Ben's. It is one line in `required()`.
-- One small model, pinned. A model change broke it once already. The tests have to be
+- Three models, all pinned. A model change broke it once already. The tests have to be
   rerun on every model or prompt change, and `run_tests.py` exits non-zero if any run
   fails.
-- The gate requires the address in the on-site texts every time. That costs the person
-  on site one extra text. I chose that over guessing.
+- The gate requires the address in the on-site texts every time, and holds if a second
+  address is mentioned at all, even in "sorry, typo". That costs the person on site one
+  extra text. I chose that over guessing.
 - The audit flags are checked only for a few known contradictions per scenario.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `gate.py` | The three gate versions, the address check, the text-back and the clock |
+| `gate.py` | The three gate versions, the address check, the second look, the text-back and the clock |
 | `decide.py` | Prints the decision card for one situation |
 | `run_tests.py` | Runs every case several times and prints or writes the scorecard |
 | `scenarios/*.json` | One property each: listing, thread, and test cases |
+| `fresh/*.json` | 943 messages written by two models, in the order the gate met them |
 
 MIT licence.
