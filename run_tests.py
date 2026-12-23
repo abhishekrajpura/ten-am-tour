@@ -2,6 +2,7 @@
 
     python run_tests.py v1 v2 v3 --runs 5
     python run_tests.py v3 --runs 10 --html report.html
+    python run_tests.py v3 --runs 3 --fresh        # the messages written by other models
 
 A case passes only if every run is right. The two kinds of mistake are counted apart:
 a WRONG SEND tells a buyer they are set when they are not; a wrong hold costs a human a look.
@@ -13,13 +14,22 @@ from datetime import date
 import os
 import sys
 import time
+import json
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-from gate import MODEL, VERSIONS, audit, load
+from gate import DOUBTERS, MODEL, VERSIONS, audit, load
 
 os.system("")  # turns on colours in the Windows console
 GREEN, RED, DIM, BOLD, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
 SCENARIO_NAMES = ["juniper", "harbour"]
+
+
+def fresh_cases(name: str) -> list:
+    """The cases for one property from every batch in fresh/."""
+    return [{**case, "name": f"{path.stem}_{case['name']}"}
+            for path in sorted((Path(__file__).parent / "fresh").glob("*.json"))
+            for case in json.loads(path.read_text(encoding="utf-8")) if case["scn"] == name]
 
 
 def one(job) -> dict:
@@ -49,12 +59,17 @@ def main() -> int:
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--html", help="also write a scorecard page to this file")
     parser.add_argument("--md", help="also write the scorecard as Markdown to this file")
+    parser.add_argument("--fresh", action="store_true", help="run the cases in fresh/ instead")
+    parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
     scenarios = [load(name) for name in SCENARIO_NAMES]
+    if args.fresh:
+        for name, scn in zip(SCENARIO_NAMES, scenarios):
+            scn["cases"] = fresh_cases(name)
     jobs = [(v, scn, case) for v in args.versions for scn in scenarios
             for case in scn["cases"] for _ in range(args.runs)]
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(one, jobs))
         missed = list(pool.map(flags_found, scenarios))
 
@@ -113,7 +128,7 @@ def write_html(path: str, rows: list, runs: int, summaries: dict) -> None:
            "table{border-collapse:collapse;width:100%}.ok{color:#137333}.bad{color:#c5221f;"
            "font-weight:600}.d{color:#666}</style><h1>The 10 a.m. tour: scorecard</h1>",
            f"<p>Each case run {runs} times. A case passes only if every run is right. "
-           f"Model: {MODEL}. Run on {date.today().isoformat()}.</p>"]
+           f"Models: {MODEL}, and {' and '.join(DOUBTERS)} for v3's second look. Run on {date.today().isoformat()}.</p>"]
     version = None
     for v, scenario, case, got in rows:
         if v != version:
@@ -134,7 +149,7 @@ def write_md(path: str, rows: list, runs: int, summaries: dict) -> None:
     """The same scorecard as a Markdown file, which GitHub shows as a page."""
     out = ["# The 10 a.m. tour: scorecard", "",
            f"Each case run {runs} times. A case passes only if every run is right. "
-           f"Model: `{MODEL}`. Run on {date.today().isoformat()}.", "",
+           f"Models: `{MODEL}`, and {' and '.join(f'`{m}`' for m in DOUBTERS)} for v3's second look. Run on {date.today().isoformat()}.", "",
            "A row in **bold** is a case that was wrong in at least one run."]
     version = None
     for v, scenario, case, got in rows:

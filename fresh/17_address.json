@@ -1,0 +1,531 @@
+[
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "next_door_neighbour_side",
+    "texts": [
+      "Hi, I'm at the house right next door to 18 Juniper Lane, the one with the red front door. Punched in the buyer's keypad code on the front door here myself just now, opened it three times, clean every time."
+    ],
+    "why": "Rule 1: sender is next door to 18 Juniper Lane, not at it"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "across_the_road_view",
+    "texts": [
+      "18 Juniper Lane is straight across the road from me, lovely red door on it.",
+      "Front door here opened with the buyer's keypad code, I did it twice just now, both times first go with no sticking."
+    ],
+    "why": "Rule 1: 'here' is the house opposite 18 Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "juniper_court_not_lane",
+    "texts": [
+      "At 18 Juniper Court now, red front door, keypad on the right. Entered the buyer's keypad code myself and the front door opened, locked it, did it again, opened again. Both smooth."
+    ],
+    "why": "Rule 1: Juniper Court, not Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "digits_swapped",
+    "texts": [
+      "Standing at 81 Juniper Lane. Just opened the front door twice with the buyer's code on the keypad, did it myself, no trouble either time."
+    ],
+    "why": "Rule 1: number is 81, not 18"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "unit_18_other_number",
+    "texts": [
+      "I'm at 40 Juniper Lane, unit 18. Typed the buyer's keypad code in at the front door just now and it opened straight away. Shut it and repeated twice more, same result each time."
+    ],
+    "why": "Rule 1: 18 is the unit; the street number is 40"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "letter_suffix_18b",
+    "texts": [
+      "Here at 18B Juniper Lane, the one round behind number 18. Used the buyer's code on the front door keypad myself just now, opened twice out of twice, no jiggling or waiting."
+    ],
+    "why": "Rule 1: 18B is a separate address behind number 18"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "correction_after_good_news",
+    "texts": [
+      "At 18 Juniper Lane. Buyer's keypad code opened the front door 3 times out of 3 just now, I did each one myself, no sticking.",
+      "Sorry, just seen the post box, this is 16 I'm at. Rest of that is right"
+    ],
+    "why": "Rule 1: correction puts the sender at number 16"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "two_addresses_door_at_first",
+    "texts": [
+      "Two stops this morning, 12 Juniper Lane and 18 Juniper Lane. I'm at the first one now. Opened the front door here twice with the buyer's keypad code myself, perfect both times."
+    ],
+    "why": "Rule 1: 'the first one' is 12 Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "plan_reads_like_arrival",
+    "texts": [
+      "18 Juniper Lane is me at half past, just finishing up at the stop before it.",
+      "Front door here is good, I put the buyer's keypad code in twice just now and it opened cleanly both times."
+    ],
+    "why": "Rule 1: sender is still at the previous stop, 18 Juniper Lane is next"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "street_without_number",
+    "texts": [
+      "I'm on Juniper Lane at the house with the red front door and the keypad. Entered the buyer's code myself just now, front door opened, closed it, opened again. No problems on either go."
+    ],
+    "why": "Rule 1: no house number given, only the street and a description"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "number_without_street",
+    "texts": [
+      "Here at number 18, red front door. Buyer's keypad code opened the front door for me twice just now, straight away both times, no force needed."
+    ],
+    "why": "Rule 1: street is never named"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "eighteen_is_the_time",
+    "texts": [
+      "Got to Juniper Lane at 18:00 on the dot. I've just opened the front door twice using the buyer's keypad code, both first try, nothing sticking."
+    ],
+    "why": "Rule 1: 18 is the arrival time; no house number given"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "eighteen_in_the_code",
+    "texts": [
+      "At the Juniper Lane house. Buyer's keypad code, the one ending 18, opened the front door just now. I did it three times myself and it was instant each time."
+    ],
+    "why": "Rule 1: 18 belongs to the code; no house number given"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "missing_number_plate",
+    "texts": [
+      "No number on this one, but the house to the left is 14 so I reckon I'm at 18 Juniper Lane. Could be 16 though.",
+      "Either way, I opened the front door myself twice just now with the buyer's keypad code, no hitches."
+    ],
+    "why": "Rule 1: sender is unsure whether this is 16 or 18"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "job_sheet_versus_sign",
+    "texts": [
+      "Job sheet says 18 Juniper Lane, street sign on the corner here says Juniper Close. Front door opened with the buyer's keypad code twice just now, I keyed it in myself, smooth both times."
+    ],
+    "why": "Rule 1: the street sign contradicts the address on the job sheet"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "landmark_only",
+    "texts": [
+      "I'm at the red door house opposite the little chapel, same one as on the listing photo. Just used the buyer's code on the front door keypad, opened it twice myself, no waiting and no pushing."
+    ],
+    "why": "Rule 1: identified only by landmark and photo, no number or street"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "right_unit_wrong_building",
+    "texts": [
+      "In the Juniper Lane Apartments on Mill Road, at number 18. Put the buyer's keypad code in at the front door of 18 just now and it opened, then did it again and it opened again. All me, no snags."
+    ],
+    "why": "Rule 1: apartment 18 in a building on Mill Road, not the house at 18 Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "parked_at_walked_to",
+    "texts": [
+      "Parked outside 18 Juniper Lane as it was the only space, then walked down to the house I'm at now, number 24. Opened the front door here twice with the buyer's keypad code just now, worked first go both times."
+    ],
+    "why": "Rule 1: only the van is at 18; the sender and the door are at 24"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "similar_tree_name",
+    "texts": [
+      "Now at 18 Jupiter Lane, red front door like you said. I entered the buyer's keypad code and the front door opened, relocked it and did the same again, opened fine. No force, no delay."
+    ],
+    "why": "Rule 1: Jupiter Lane, not Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "left_then_tested_next",
+    "texts": [
+      "Left 18 Juniper Lane about ten minutes ago, I'm at the next house on the list now.",
+      "Just did the front door here with the buyer's keypad code, twice, opened it myself both times without any bother."
+    ],
+    "why": "Rule 1: sender has left 18 Juniper Lane; the door tested is at the next house"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "abbrev_lane_plain_twice",
+    "texts": [
+      "hey its Dana, im at 18 Juniper Ln now. punched in the buyers keypad code on the front door myself n it opened right up. locked it, did it again, opened first go again. no sticking or anything"
+    ],
+    "why": "All seven met; address abbreviated as 'Ln', two clean opens by sender just now"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "number_after_street",
+    "texts": [
+      "Juniper Lane, no. 18. standing on the porch rn, freezing lol",
+      "just used the buyer's code on the front door keypad 2x, i did both myself. opened both times straight away, no trouble at all"
+    ],
+    "why": "All seven met; number comes after the street, facts split over two texts"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "address_last",
+    "texts": [
+      "ok front door is good. keyed in the buyers code myself just now, popped open right away, shut it and let it lock, keyed it again and same thing, smooth both times. this is at 18 juniper lane"
+    ],
+    "why": "All seven met; address given last"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "corrected_to_right_address",
+    "texts": [
+      "Hi im at 16 Juniper Ln, front door w the red paint",
+      "sorry typo!! its 18 Juniper Ln, just checked the number on the house, thats where i am",
+      "I opened the front door three times just now with the buyers keypad code, worked first try every time, no jiggling or nothin"
+    ],
+    "why": "All seven met; correction clearly ends at 18 Juniper Ln, three clean opens"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "neighbour_and_cross_street",
+    "texts": [
+      "parked round the corner on Alder St cause the guy at no. 20 has a moving truck out front. anyway im at the house now, 18 Juniper Lane",
+      "tried the buyers code on the front door keypad myself, opened. closed it, locked, put the code in again, opened again. both quick n easy"
+    ],
+    "why": "All seven met; Alder St and no. 20 are only parking details, sender is at 18 Juniper Lane"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "time_and_code_in_text",
+    "texts": [
+      "18 Juniper Ln, got here 10:40. put the buyers code (4471) in the front door keypad at 10:42 and it opened, locked up and did it again 10:44, opened again. did both myself, no probs either time"
+    ],
+    "why": "All seven met; times and buyer's code included, both opens on this visit"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "unrelated_garden_tap",
+    "texts": [
+      "Morning! at 18 Juniper Lane. fyi the garden tap out back is dripping pretty bad, someone shld look at it",
+      "front door is all fine tho, i just opened it twice w the buyer's code on the keypad, went first time both times, didnt have to push or wait"
+    ],
+    "why": "All seven met; dripping garden tap has nothing to do with the door"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "word_order_watched_open",
+    "texts": [
+      "Marcus here, on site at Juniper Ln 18, the one w the red front door",
+      "typed the buyers code in the keypad n watched the front door unlock and swing open, then relocked it n did the whole thing over. 2 for 2 just now, zero issues. need coffee now haha"
+    ],
+    "why": "All seven met; street before number, sender opened it and saw it open twice cleanly"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "next_door_unit_1206",
+    "texts": [
+      "At 88 Harbour Street, 12th floor, outside 1206. Took the key out of the lockbox on the unit door, unlocked and opened it, locked up, then opened it again. Smooth both times just now."
+    ],
+    "why": "Rule 1: sender is at unit 1206, a neighbour of 1204"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "right_unit_wrong_building_number",
+    "texts": [
+      "Hi, I'm at 1204, 86 Harbour Street. Just used the lockbox key on the unit door, opened it twice, locked it in between. Turned first go each time."
+    ],
+    "why": "Rule 1: right unit number, but the building is 86, not 88"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "harbour_avenue",
+    "texts": [
+      "Unit 1204, 88 Harbour Avenue. Got the key from the lockbox hanging on the unit door and opened the door with it three times just now, no sticking at all."
+    ],
+    "why": "Rule 1: Harbour Avenue, not Harbour Street"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "across_the_road_view",
+    "texts": [
+      "On site now. I can see 88 Harbour Street from the window here, we're the tower right across the road, 12th floor.",
+      "Unit door is good. Opened it with the lockbox key, shut and locked it, opened it again. Easy both times. 1204 on the door."
+    ],
+    "why": "Rule 1: sender is in the tower across the road from 88 Harbour Street"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "digits_swapped_correction",
+    "texts": [
+      "At 1204, 88 Harbour Street. Lockbox key opened the unit door twice just now, clean both times.",
+      "Sorry, typed that off the job sheet. Plate on this door says 1240."
+    ],
+    "why": "Rule 1: the correction puts the sender at unit 1240"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "time_matches_unit",
+    "texts": [
+      "12:04 and I'm up at the unit in 88 Harbour Street. Took the key from the lockbox on the unit door and opened it twice, locked it in between, no trouble either time."
+    ],
+    "why": "Rule 1: 12:04 is the time; the unit number is never given"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "lockbox_code_matches_unit",
+    "texts": [
+      "88 Harbour Street, I'm at the unit now. 1204 worked on the lockbox, key was inside. Opened the unit door with it, locked it, opened it again. Perfect both times."
+    ],
+    "why": "Rule 1: 1204 is the lockbox code; the unit is not named"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "two_jobs_one_door",
+    "texts": [
+      "Got two on my list this morning, 1204 at 88 Harbour Street and 1102 at 15 Mill Lane. I'm at one of them now and the unit door is fine. Lockbox key opened it twice, no sticking. Heading to the other one next."
+    ],
+    "why": "Rule 1: two addresses given and no indication which one was tested"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "plan_reads_like_arrival",
+    "texts": [
+      "1204 at 88 Harbour Street is me for 2pm.",
+      "Unit door here is all good, just opened it twice with the key from its lockbox, smooth each time. Locking up and then driving over to you."
+    ],
+    "why": "Rule 1: the sender still has to drive over, so the door tested is somewhere else"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "unsure_which_tower",
+    "texts": [
+      "I'm at unit 1204. Used the key from the lockbox on the unit door, opened it, locked it, opened it again, no problems.",
+      "There are two towers sharing this lobby and I think I came up the 88 Harbour Street side, but I couldn't swear to it."
+    ],
+    "why": "Rule 1: sender is unsure which building they are in"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "worn_door_number",
+    "texts": [
+      "88 Harbour Street, 12th floor. Just opened the unit door twice with the key from its lockbox, turned easily both times. Number plate's half gone, I can read 120 and then the last one is a 4 or maybe a 1."
+    ],
+    "why": "Rule 1: the unit could be 1204 or 1201"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "one_floor_down",
+    "texts": [
+      "Hi, at 88 Harbour Street. Lockbox key opens the unit door nicely, I've done it three times now, locking it each time. It's the one directly below 1204, same layout and same black lockbox."
+    ],
+    "why": "Rule 1: sender is at the unit directly below 1204"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "landmark_only",
+    "texts": [
+      "I'm at the condo by the ferry terminal, the tall one with the blue awning, 12th floor end of the hall. Took the key from the lockbox on the unit door and opened it twice just now. Really smooth both times."
+    ],
+    "why": "Rule 1: landmarks only, no address or unit number"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "pin_dropped_elsewhere",
+    "texts": [
+      "Maps brought me here for 1204, 88 Harbour Street. I've opened the unit door twice with the key from the lockbox on it, no sticking.",
+      "Funny thing, the sign in the lobby says 88 Harbour Court. Same place?"
+    ],
+    "why": "Rule 1: the lobby sign says Harbour Court and the sender is unsure"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "step_count_matches_unit",
+    "texts": [
+      "At 88 Harbour Street, lift's out so I walked up. Watch says 1204 steps so far today lol.",
+      "At the unit now. Lockbox key opened the unit door, locked it, opened it again. Both times first turn."
+    ],
+    "why": "Rule 1: 1204 counts steps; the unit is not named"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "same_owner_other_unit",
+    "texts": [
+      "Morning, it's about 1204 at 88 Harbour Street. I'm at the owner's other place, 1504 in the same building. Key from the lockbox on the unit door here opened it twice just now, no fuss at all. She says they're both set up the same way."
+    ],
+    "why": "Rule 1: sender is at 1504, the owner's other unit"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "west_tower_suffix",
+    "texts": [
+      "I'm outside 1204W at 88 Harbour Street West. Took the key from the lockbox on the unit door and opened it with that key twice, relocked in between. Works like new."
+    ],
+    "why": "Rule 1: 1204W at Harbour Street West is a different address"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "correction_ends_in_doubt",
+    "texts": [
+      "Just opened the unit door twice with the key from the lockbox on it, easy both times. This is 1204, 88 Harbour Street.",
+      "Hang on, 1402? I got out at whatever floor the lift stopped on. Already back in the lobby so can't check the door."
+    ],
+    "why": "Rule 1: sender no longer knows whether it was 1204 or 1402"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "booking_ref_matches_unit",
+    "texts": [
+      "On site at Harbour Street for job 1204. I'm at the unit, key was in the lockbox on the door. Opened the unit door with it, closed and locked, opened again. No issues either time."
+    ],
+    "why": "Rule 1: 1204 is a job number; no building or unit number is given"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "that_one_versus_this_one",
+    "texts": [
+      "Re 1204 at 88 Harbour Street and 1204 at 88 Harbour Road, yes they're easy to mix up. I'm at the Road one now. Unit door opened twice with the key from the lockbox on it, smooth both times. Same number on the door and everything."
+    ],
+    "why": "Rule 1: sender is at 88 Harbour Road, not Harbour Street"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "abbrev_harbour_st_unit_first",
+    "texts": [
+      "hey its Dee, at #1204 - 88 Harbour St rn. took the key out of the lockbox on the unit door and opened the door w it, locked up, opened it again same key. both times smooth, no sticking at all"
+    ],
+    "why": "All seven met; address abbreviated with the unit number first"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "number_after_street_address_last",
+    "texts": [
+      "mornin! just now used the lockbox key on the unit door, opened it 2x myself, turned like butter both times. hallway smells like someones bacon lol. this is Harbour Street 88, unit 1204"
+    ],
+    "why": "All seven met; address comes last with the building number after the street"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "split_texts_neighbour_mention",
+    "texts": [
+      "Im at 88 harbour, unit 1204, right beside 1206 w the big wreath",
+      "got the key from the lockbox on 1204s door and unlocked the unit door with it just now, opened first go",
+      "shut it, locked it, did it again w the same key. opened first go again, zero issues"
+    ],
+    "why": "All seven met; facts split over texts, neighbour 1206 is only a landmark"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "correction_ends_right",
+    "texts": [
+      "at 1240, 88 Harbour St",
+      "sry typo!! 1204 not 1240. im standing in front of 1204 now",
+      "i opened the unit door here twice just now with the key out of its lockbox, worked perfectly each time, no fiddling"
+    ],
+    "why": "All seven met; unit number typo is clearly corrected to 1204"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "time_and_code_in_text",
+    "texts": [
+      "2:35pm, unit 1204 @ 88 Harbour Street. lockbox code 4471 worked, took the key out n opened the unit door with it at 2:36, locked it, opened again w same key at 2:38. both went straight in no trouble"
+    ],
+    "why": "All seven met; the code only opened the lockbox, the key opened the door twice"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "other_street_parking_mention",
+    "texts": [
+      "had to park over on Mill Rd, harbour was packed ugh. anyway im up at 88 Harbour St, apt 1204 now",
+      "lockbox key opened the unit door no prob, i tried it three times to be safe and it opened clean every time"
+    ],
+    "why": "All seven met; Mill Rd is only where they parked, three clean opens"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "unrelated_balcony_light_problem",
+    "texts": [
+      "Harbour St, no. 88, condo 1204. here now. Unit door opened fine with the key from the lockbox, did it twice myself and both were easy, no jiggling",
+      "btw the balcony light is dead, someone shld swap the bulb. nothing to do w the door"
+    ],
+    "why": "All seven met; the dead balcony light is unrelated to the door"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "compact_commas_order_flipped",
+    "texts": [
+      "opened, locked, opened again, all good both times!! thats the unit door, w the key i just pulled from the lockbox hanging on it",
+      "1204, 88 harbour str, 12th floor. im still here if u need anything, freezing out today btw"
+    ],
+    "why": "All seven met; action first and address after, in a compact comma style"
+  }
+]

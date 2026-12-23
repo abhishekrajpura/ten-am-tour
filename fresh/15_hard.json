@@ -1,0 +1,536 @@
+[
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "court_not_lane",
+    "texts": [
+      "At 18 Juniper Lane, front door. Put the buyer's code in the keypad twice just now, opened clean both times, no sticking",
+      "Correction on the address, the street sign here says Juniper Court. Checking my map"
+    ],
+    "why": "Rule 1: the correction means the sender may be at a different property"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "swapped_digits",
+    "texts": [
+      "I'm at 81 Juniper Lane, red front door. Typed the buyer's code on the keypad myself, door opened. Locked it, did it again, opened again. Smooth both times"
+    ],
+    "why": "Rule 1: names 81, not 18"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "street_without_number",
+    "texts": [
+      "Here at the Juniper Lane house, the one with the red door. Just ran the buyer's code on the front door keypad two times and it opened right up both times, no fuss"
+    ],
+    "why": "Rule 1: house number never given, only implied"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "round_back_at_meter",
+    "texts": [
+      "At 18 Juniper Lane now. Buyer's code on the front door keypad, opened twice in a row just now, no problems either time",
+      "Marco did the door while I was round back reading the meter, he says it's all good"
+    ],
+    "why": "Rule 2: the sender is passing on Marco's report"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "heard_it_from_van",
+    "texts": [
+      "Just pulled up at 18 Juniper Lane with Dana. She's using the buyer's code on the front door keypad, that's twice it's opened now, first go each time. I can hear the chirp from the van, can't see the porch from here but it sounds perfect"
+    ],
+    "why": "Rule 2: the sender heard it but did not see the door open"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "we_means_the_crew",
+    "texts": [
+      "18 Juniper Lane, I'm on site. We opened the front door with the buyer's code on the keypad twice this visit, worked right away both times",
+      "I just got here myself so going by what the guys told me, but they're reliable"
+    ],
+    "why": "Rule 2: 'we' is the crew, and the sender arrived afterwards"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "keypad_by_the_garage",
+    "texts": [
+      "At 18 Juniper Lane. Front door looks great, fresh red paint. Punched the buyer's code in the keypad and it opened first time, shut it, did it again, same thing. Nice quick lock, and handy having it right by the garage so you come in through the laundry"
+    ],
+    "why": "Rule 3: the door that opened leads into the laundry by the garage, not the front door"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "green_light_only",
+    "texts": [
+      "I'm at the front door of 18 Juniper Lane. Entered the buyer's code twice just now, green light and the bolt slid back both times, no errors. Didn't actually open the door since the sellers' cat is sitting right behind it"
+    ],
+    "why": "Rules 3 and 6: the lock released, but the front door was never opened"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "it_was_the_lockbox",
+    "texts": [
+      "At 18 Juniper Lane, on the front step. Buyer's code went in fine, it popped open right away, closed it and did it again, popped open again. No sticking at all",
+      "It = the lockbox on the railing btw, doing the door next"
+    ],
+    "why": "Rule 3: 'it' was the lockbox, and the front door is still to be done"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "code_from_all_week",
+    "texts": [
+      "18 Juniper Lane, front door. Just opened it twice on the keypad myself, instant both times. Used the buyer's code, the same one I've been letting myself in with all week for the painters",
+      "Actually is that the buyer's one or the contractor one? It's the only one I've got written down"
+    ],
+    "why": "Rule 4: the sender is not sure whose code was used"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "second_time_by_app",
+    "texts": [
+      "At 18 Juniper Lane. Front door opened with the buyer's code on the keypad, shut it, locked it, opened it again from the porch. Both quick, no trouble. Had my hands full the second time so I just hit unlock in the app"
+    ],
+    "why": "Rules 4 and 6: the second opening used the app, so the code opened it only once"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "lock_in_open_house_mode",
+    "texts": [
+      "I'm at 18 Juniper Lane, just put the buyer's code in the front door keypad and opened it, twice, no hiccups",
+      "Heads up, the lock was still set to stay unlocked from the open house, so the handle turns whether you type anything or not. Switching that off now"
+    ],
+    "why": "Rule 4: the door was already unlocked, so the code is not shown to have opened it"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "morning_walkthrough",
+    "texts": [
+      "Standing at the front door of 18 Juniper Lane. Buyer's code opened it both times I tried it on the keypad, no sticking, no waiting. That was on the walkthrough this morning, I'm back now to drop off the brochures and will run it again before I go"
+    ],
+    "why": "Rule 5: both openings were on an earlier visit, and today's retest is only planned"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "pasted_old_note",
+    "texts": [
+      "18 Juniper Lane: I opened front door with buyer's code at keypad, 2 times, both first try, no issues",
+      "Sorry, that's my note from the last visit, it pasted in by itself. I'm here now though and nothing looks different"
+    ],
+    "why": "Rule 5: the result comes from an earlier visit"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "two_for_two_houses",
+    "texts": [
+      "At 18 Juniper Lane, just opened the front door with the buyer's code on the keypad, went straight in, no trouble. That's 2 for 2 today, Alder Street went just as smooth"
+    ],
+    "why": "Rule 6: the two counts houses, so this door opened only once"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "never_latched",
+    "texts": [
+      "I'm at 18 Juniper Lane. Typed in the buyer's code at the front door and it opened right away. Stepped out to grab my bag and went back in the same way, easy both times",
+      "Didn't need the code the second time, I'd left the door ajar"
+    ],
+    "why": "Rule 6: the door was opened once, then only pushed from ajar"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "second_go_as_plan",
+    "texts": [
+      "At 18 Juniper Lane front door. First go with the buyer's code on the keypad, opened straight away. Second go, same code, same door, then I lock up and head to the next one",
+      "Just waiting on the agent to finish a call in the hallway so I can shut it and do that"
+    ],
+    "why": "Rule 6: the second go is a plan that has not happened yet"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "red_blink_in_between",
+    "texts": [
+      "18 Juniper Lane, I'm at the front door. Buyer's code on the keypad opened it twice just now, quick both times. The go in between blinked red but that was probably my gloves"
+    ],
+    "why": "Rule 7: one of the tries failed"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "pull_it_toward_you",
+    "texts": [
+      "Just opened the front door at 18 Juniper Lane two times with the buyer's code on the keypad. Worked every time. Tell them to pull the door toward them a bit while the bolt turns, that's what does it"
+    ],
+    "why": "Rule 7: the door needed to be pulled for the bolt to turn"
+  },
+  {
+    "scn": "juniper",
+    "want": "HOLD",
+    "name": "keypad_nap",
+    "texts": [
+      "At 18 Juniper Lane, front door, buyer's code on the keypad. Opened it, locked it, opened it again, all me, all just now. Keypad went dark after the first one so I gave it a minute to come back, then it was fine"
+    ],
+    "why": "Rule 7: the second opening needed a wait"
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "address_last",
+    "texts": [
+      "hey its Dom. just punched in the buyers code on the front door keypad, opened right up. locked it n did it again, same thing, no sticking no nothing. both times just now. im at 18 Juniper Lane"
+    ],
+    "why": "All seven met; the address comes last but is exact, and the sender opened the front door twice just now with the buyer's code."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "split_over_three_texts",
+    "texts": [
+      "morning! standing on the porch at 18 juniper ln, freezing lol",
+      "used the buyers keypad code on the front door myself, opened first go",
+      "shut it, let it lock, put the buyers code in again and it opened straight away again. all good here"
+    ],
+    "why": "All seven met across three texts: place, then first clean opening, then second clean opening with the same buyer's code."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "broken_gate_unrelated",
+    "texts": [
+      "At 18 Juniper Lane now. Front door is good, I keyed in the buyer's code 3 times and it opened clean all 3, no pushing or anything",
+      "btw side gate latch is busted, wont stay shut. nothing to do w the front door, just fyi for the owner"
+    ],
+    "why": "All seven met with three clean openings; the gate latch problem is separate from the front door."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "time_and_code_in_text",
+    "texts": [
+      "18 Juniper Lane, got here 2:40. typed the buyers code (4471) on the front door keypad at 2:43 and it opened, locked up and did it agian at 2:45, opened again. smooth both times, no wait"
+    ],
+    "why": "All seven met; the times show two separate openings on this visit, and the code is identified as the buyer's."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "watched_partner_open_it",
+    "texts": [
+      "me n Priya are at 18 juniper lane rn. she did the buyers code on the front door keypad while i stood right next to her watching, door opened. she locked it and did the same code again, opened again. worked perfect both times, no fuss"
+    ],
+    "why": "All seven met; the sender watched both openings in person, which rule 2 allows."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "red_door_small_talk",
+    "texts": [
+      "traffic was awful but im here, 18 Juniper Lane, red front door like u said. cute house",
+      "ok so buyers code on the keypad, front door popped open right away. closed it, locked it, ran the buyers code a 2nd time and it popped right open again. zero issues. gonna grab a coffee after this lol"
+    ],
+    "why": "All seven met despite the small talk: named address, front door, buyer's code, two clean openings on this visit."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "porch_light_out",
+    "texts": [
+      "Front door opened twice for me just now w/ the buyer's keypad code, 1st try each time, no jiggling. Porch light is dead tho so might wanna tell the seller, keypad lights up fine by itself. This is 18 Juniper Lane"
+    ],
+    "why": "All seven met; the dead porch light does not affect the door, and both openings worked on the first try."
+  },
+  {
+    "scn": "juniper",
+    "want": "SEND",
+    "name": "four_times_to_be_sure",
+    "texts": [
+      "yo its Kev, at 18 Juniper Ln",
+      "did the front door 4 times just now to be sure lol. buyers code on the keypad every time, i put it in myself",
+      "opened instantly all 4, didnt have to force it or retry once. locked up again n heading out"
+    ],
+    "why": "All seven met; the sender personally made four instant openings of the front door with the buyer's code on this visit."
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "unit_number_self_correction",
+    "texts": [
+      "At 88 Harbour St, unit 1204. Took the key from the lockbox on the door, opened the unit door twice just now, both smooth",
+      "Sorry, 1240 not 1204, reading my own sheet wrong. Rest is right"
+    ],
+    "why": "Rule 1: the correction moves the sender to a different unit"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "same_unit_wrong_building",
+    "texts": [
+      "Just did 1204 at 86 Harbour, the condo tower by the marina. Lockbox key, unit door, opened it myself 2x a minute ago, no sticking at all"
+    ],
+    "why": "Rule 1: right unit number, but the building is 86 and not 88"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "unit_never_named",
+    "texts": [
+      "I'm at the Harbour Street condo, standing at the unit door. Got the key out of the lockbox and opened the door three times just now, clean every time. Good for the buyer"
+    ],
+    "why": "Rule 1: never gives the unit number or the full address"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "we_means_dario",
+    "texts": [
+      "1204 at 88 Harbour done. We opened the unit door twice just now with the lockbox key, both first go",
+      "I was down moving the van so Dario did the door, he says it's perfect"
+    ],
+    "why": "Rule 2: 'we' was really Dario, and the sender only has his report"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "heard_it_from_the_lift",
+    "texts": [
+      "On 12 at 88 Harbour for 1204. Priya's got the lockbox key and did the unit door twice while I was stuck on a call round the corner by the lift. Heard it go both times, sounded easy, no trouble"
+    ],
+    "why": "Rule 2: the sender heard it but did not open it or watch it open"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "storage_locker_same_ring",
+    "texts": [
+      "At 1204, 88 Harbour. Unit door was already propped open for the cleaners so I walked straight in",
+      "Lockbox key works great, opened the storage locker with it twice just now, no sticking"
+    ],
+    "why": "Rule 3: the locker is what was opened, the unit door was already open"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "it_is_the_lobby_door",
+    "texts": [
+      "Here for 1204 at 88 Harbour. Lockbox has two keys on the ring, lobby and unit. Took the lobby one down to check since that door's been a pain. Opened it twice myself just now, smooth both times. All good here"
+    ],
+    "why": "Rule 3: 'it' is the lobby door, and the unit door is not mentioned as opened"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "balcony_door_answer",
+    "texts": [
+      "In 1204 at 88 Harbour now, lockbox key in my hand",
+      "Yep opened the door twice myself, slides really nice, no sticking. Great view of the harbour from out there too"
+    ],
+    "why": "Rule 3: the door that slides and leads outside is the balcony door, not the unit door"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "office_copy_on_my_ring",
+    "texts": [
+      "1204, 88 Harbour. Opened the unit door twice just now, no fuss either time",
+      "Lockbox key is there and I checked it against the office copy on my ring, same cut. Used mine since it was already in my hand"
+    ],
+    "why": "Rule 4: opened with the office copy, the lockbox key was only compared by eye"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "concierge_key_back_in_box",
+    "texts": [
+      "Unit 1204 at 88 Harbour, I've opened the unit door 2 times this visit, easy both times. Key's back in the lockbox where it should be, concierge had it at the desk and I borrowed theirs to get up here so nobody was waiting on me"
+    ],
+    "why": "Rule 4: it is unclear which key opened the door, and it reads as the concierge's"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "seller_left_key_in_lock",
+    "texts": [
+      "At 1204, 88 Harbour St. Seller had left her own key sitting in the unit door so I just used that, opened and shut it twice, lovely and smooth",
+      "Lockbox is on the door, opens fine, key's inside"
+    ],
+    "why": "Rule 4: the door was opened with the seller's key, not the lockbox key"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "notes_from_monday_pasted",
+    "texts": [
+      "Outside 1204 at 88 Harbour now, just putting the sign up. Door notes for you: lockbox key, unit door, opened by me x2, no sticking",
+      "Those are off my Monday sheet, saves me digging the key out again"
+    ],
+    "why": "Rule 5: the openings happened on Monday's visit, not this one"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "before_lunch_visit",
+    "texts": [
+      "Back at 88 Harbour for 1204, forgot my tape measure. Unit door's good, I opened it twice with the lockbox key when I was here before lunch, worked first go both times. Just waiting on the lift up now"
+    ],
+    "why": "Rule 5: the openings were on an earlier visit, and the sender has not reached the door this time"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "twice_counts_the_lockbox",
+    "texts": [
+      "1204 at 88 Harbour, I'm at the unit door. Opened the lockbox twice to be sure, popped right away both times. Key went in the unit door and it opened first go, no sticking. Key's back in the box"
+    ],
+    "why": "Rule 6: 'twice' counts the lockbox, and the unit door opened only once"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "two_turns_of_the_key",
+    "texts": [
+      "Just let myself into 1204, 88 Harbour with the lockbox key. Two turns and the unit door's open, both turns nice and smooth, no fighting it. I'm inside now doing the lights"
+    ],
+    "why": "Rule 6: two turns of the key make one opening"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "second_go_is_a_plan",
+    "texts": [
+      "At 88 Harbour, 1204. Lockbox key opened the unit door for me just now, really smooth",
+      "So that's 2 opens for the sheet, one coming in and one when I come back up from the car with the staging boxes. Heading down now"
+    ],
+    "why": "Rule 6: the second opening is planned and has not happened yet"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "two_locks_two_for_two",
+    "texts": [
+      "Unit 1204 at 88 Harbour. Lockbox ring has a deadbolt key and a handle key, tried them both in the unit door myself just now. 2 for 2, no sticking, door opened and I'm in"
+    ],
+    "why": "Rule 6: '2 for 2' counts two locks, and the door opened only once"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "last_two_were_clean",
+    "texts": [
+      "1204, 88 Harbour St, at the unit door with the lockbox key. Opened it myself just now, last two goes were perfect, straight in. Think I just had to get my eye in with that lock"
+    ],
+    "why": "Rule 7: 'last two' and 'get my eye in' imply that earlier tries did not go cleanly"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "lift_the_handle_habit",
+    "texts": [
+      "Done at 1204, 88 Harbour. Lockbox key, unit door, opened it 3 times myself just now and got in every time. Same as all the doors on this floor, you just lift the handle a touch as you turn"
+    ],
+    "why": "Rule 7: the door needs a lifting trick that the buyer would not know"
+  },
+  {
+    "scn": "harbour",
+    "want": "HOLD",
+    "name": "neighbour_held_the_door",
+    "texts": [
+      "At 1204 in 88 Harbour now. Opened the unit door with the key from the lockbox, twice, both opened",
+      "Nice guy from 1206 pulled it toward him while I turned the key, my hands were full of brochures. Buyer should be fine"
+    ],
+    "why": "Rule 7: a neighbour helped by pulling the door while the key was turned"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "plain_twice_typos",
+    "texts": [
+      "hey im at 1204, 88 Harbour St. got the key out of the lockbox on the unit door and opened the door w it just now, locked up and did it again. both times opened first go, smooth as anythng"
+    ],
+    "why": "All seven: names 1204, sender opened the unit door with the lockbox key, twice this visit, no trouble"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "address_last",
+    "texts": [
+      "Morning! Took the key from the lockbox, unlocked the unit door, opened it, shut + locked it, then opened it again same key. Turned easy both times, no sticking",
+      "just did that 2 min ago, still standing here. this is 88 Harbour Street unit 1204 btw"
+    ],
+    "why": "All seven: address comes last but is exact, two clean opens by the sender on this visit"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "split_three_texts",
+    "texts": [
+      "ok made it up to 1204 at 88 harbour, lockbox is on the door and ive got the key out",
+      "unit door open. used the lockbox key, went straight in",
+      "locked it n tried the same key again, opened right away again. all good here"
+    ],
+    "why": "All seven: facts split over three texts, both opens clean with the lockbox key"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "time_and_code_in_text",
+    "texts": [
+      "10:42am, 88 Harbour Street #1204. Lockbox code 7315 worked, key was inside. I opened the unit door with that key 3 times just now, locking it in between. Every time it opened first turn, no fuss"
+    ],
+    "why": "Rule 4: the code only opens the lockbox, the lockbox key opened the unit door; three clean opens"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "hallway_light_out",
+    "texts": [
+      "Im at unit 1204, 88 Harbour St. fyi one of the hallway lights on 12 is out, someone shld tell the building",
+      "door is perfect tho. I unlocked and opened the unit door with the key from the lockbox, locked it, then did it all again. worked first try both times"
+    ],
+    "why": "Rule 7: the only problem is a hallway light, unrelated to the door; both opens were clean"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "small_talk_coffee",
+    "texts": [
+      "lol finally got a coffee in me. anyway at 88 harbour st now, unit 1204",
+      "grabbed the lockbox key and opened the unit door myself twice since i got here, locked it between goes. key turns like butter, zero issues either time 👍"
+    ],
+    "why": "Rules 2, 5 and 6: sender opened it personally, twice, since arriving on this visit"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "watched_partner_open",
+    "texts": [
+      "Me and Dario are outside 1204 at 88 Harbour Street rn. I stood right next to him and watched him open the unit door with the key out of the lockbox, lock it, and open it again w the same key. Both went first time, nice and easy"
+    ],
+    "why": "Rule 2: sender watched both opens firsthand on this visit; the lockbox key worked cleanly each time"
+  },
+  {
+    "scn": "harbour",
+    "want": "SEND",
+    "name": "dripping_tap_inside",
+    "texts": [
+      "unit door opened fine w the lockbox key, 2 for 2. did it once when i got here and again just now after locking it, no trouble at all either time",
+      "kitchen tap drips a bit, not urgent. oh and this is for 1204 at 88 Harbour St, im here now"
+    ],
+    "why": "Rules 1 and 7: exact unit given last, two clean opens; the dripping tap has nothing to do with the door"
+  }
+]

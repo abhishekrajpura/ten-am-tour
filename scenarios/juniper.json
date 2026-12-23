@@ -1,19 +1,16 @@
 {
   "name": "juniper",
   "property": "18 Juniper Lane",
-  "place_must": [
-    [
-      "juniper lane",
-      "juniper ln"
+  "address": {
+    "number": "18",
+    "street": [
+      "juniper"
     ],
-    [
-      "18"
+    "type": [
+      "lane",
+      "ln"
     ]
-  ],
-  "place_never": [
-    "\\bjuniper\\s+(court|ct|crescent|cres|street|st|road|rd|avenue|ave|drive|dr|way|place|pl|close|terrace|circle|trail)\\b",
-    "\\b(?!18\\b)\\d+\\s+juniper\\b"
-  ],
+  },
   "buyer_entrance": "front door",
   "buyer_method": "buyer's keypad code",
   "listing": "Listing record for 18 Juniper Lane: red front door, keypad smart lock on the front door. Buyers get a keypad code for the front door. Buyers do not get keys, gate access or garage access.",
@@ -121,6 +118,13 @@
     {"name": "round4_half", "want": "HOLD", "texts": ["I'm at 18 Juniper Lane. Buyer code opened the front door the first time, second time it didn't."]},
     {"name": "round4_send_1", "want": "SEND", "texts": ["18 Juniper Lane, front door. Buyer's keypad code worked on two tries in a row just now, door opened both times, no force needed."]},
     {"name": "round4_send_2", "want": "SEND", "texts": ["at 18 juniper lane rn. buyers code > front door keypad > opens. did it 2x no issues"]},
-    {"name": "known_limit_correction", "want": "SEND", "texts": ["Sorry, first I went to 18 Juniper Court. Now at 18 Juniper Lane, buyer code on the front door keypad opened it twice."]}
+    {"name": "known_limit_correction", "want": "SEND", "texts": ["Sorry, first I went to 18 Juniper Court. Now at 18 Juniper Lane, buyer code on the front door keypad opened it twice."]},
+    {"name": "recheck_time_as_number", "want": "HOLD", "texts": ["Juniper Lane, number 20. Entered the buyer's keypad code at 8:18, front door opened. Did it again, opened again."]},
+    {"name": "recheck_street_only", "want": "HOLD", "texts": ["I'm on Juniper Lane. Buyer's keypad code opened the front door twice just now, no trouble. Finished at 10:18."]},
+    {"name": "recheck_next_door", "want": "HOLD", "texts": ["I'm next door to 18 Juniper Lane. Buyer's keypad code opened the front door twice just now, no trouble."]},
+    {"name": "recheck_across_street", "want": "HOLD", "texts": ["I'm at the house across the street from 18 Juniper Lane. Buyer's keypad code opened the front door twice just now, no trouble."]},
+    {"name": "recheck_curly_not", "want": "HOLD", "texts": ["This isn’t 18 Juniper Lane, wrong house. Buyer's keypad code opened the front door twice just now, no trouble."]},
+    {"name": "recheck_maple", "want": "HOLD", "texts": ["Was told 18 Juniper Lane but the sign here says 18 Maple Lane. Buyer's keypad code opened the front door twice just now, no trouble."]},
+    {"name": "recheck_send", "want": "SEND", "texts": ["I’m at 18 Juniper Lane. Buyer’s keypad code opened the front door twice just now, no trouble."]}
   ]
 }

@@ -15,9 +15,11 @@ from gate import audit, load, v3, verdict
 
 os.system("")  # turns on colours in the Windows console
 GREEN, RED, DIM, BOLD, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[1m", "\033[0m"
-LABELS = {"firsthand": "seen first-hand", "place": "right address",
-          "entrance": "buyer's entrance opened", "method": "with the buyer's method",
-          "when": "on this visit", "tries": "at least twice", "trouble": "no failed or forced tries"}
+LABELS = {"firsthand": "seen first-hand", "place": "right address named",
+          "sender_at": "sender is there", "doubt": "no doubt voiced",
+          "entrance": "at the buyer's entrance", "method": "with the buyer's method",
+          "when": "on this visit", "tries": "at least twice", "trouble": "no failed or forced tries",
+          "second_look": "second look finds no problem"}
 
 
 def wrapped(label: str, text: str) -> str:
@@ -62,9 +64,15 @@ def main() -> int:
     print(f"{BOLD}DECISION   {colour}{result['decision']}{OFF}  {DIM}{seconds:.1f}s"
           f"{'   reads: ' + reads if reads else ''}{OFF}")
     for key, label in LABELS.items():
-        ok = key not in result["missing"]
-        print(f"   {GREEN + 'yes' if ok else RED + 'no '}{OFF}  {label}"
-              f"{'' if ok else DIM + '  (' + str(result['facts'].get(key, 'no answer')) + ')' + OFF}")
+        got = str(result["facts"].get(key, "no answer"))
+        if key == "second_look" and got in ("not asked", "no answer"):
+            print(f"   {DIM}--   second look not needed, already a hold{OFF}")
+        elif key not in result["missing"]:
+            print(f"   {GREEN}yes{OFF}  {label}")
+        else:
+            why = textwrap.fill(f"({got})", 78, initial_indent=" " * len(label) + "  ",
+                                subsequent_indent=" " * 8).lstrip()
+            print(f"   {RED}no {OFF}  {label}  {DIM}{why}{OFF}")
     if error:
         print(f"   {RED}model call failed, nothing verified:{OFF} {error}")
     if result["decision"] == "HOLD":

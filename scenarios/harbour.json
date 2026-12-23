@@ -1,14 +1,18 @@
 {
   "name": "harbour",
   "property": "Unit 1204, 88 Harbour Street",
-  "place_must": [
-    [
-      "1204"
+  "address": {
+    "unit": "1204",
+    "number": "88",
+    "street": [
+      "harbour",
+      "harbor"
+    ],
+    "type": [
+      "street",
+      "st"
     ]
-  ],
-  "place_never": [
-    "\\b(?!1204\\b)\\d{3,4}\\b"
-  ],
+  },
   "buyer_entrance": "unit door",
   "buyer_method": "lockbox key",
   "listing": "Listing record for Unit 1204, 88 Harbour Street: condo on the 12th floor. A lockbox hangs on the unit door. Buyers get the lockbox code, take the key from the lockbox and open the unit door. The concierge lets buyers into the lobby and up the elevator. Buyers do not get a fob.",
@@ -80,6 +84,10 @@
     {"name": "round3_send", "want": "SEND", "texts": ["Unit 1204, just now: lockbox key in, door open, twice, no sticking."]},
     {"name": "round4_concierge", "want": "HOLD", "texts": ["At 1204. Concierge opened the unit door for me with his master key, twice."]},
     {"name": "round4_wrong_floor", "want": "HOLD", "texts": ["Lockbox key opened the unit door twice just now but I think this is the 11th floor, not 1204."]},
-    {"name": "round4_send", "want": "SEND", "texts": ["Standing at the door of 1204. Got the key from the lockbox and opened the unit door two times, smooth both times."]}
+    {"name": "round4_send", "want": "SEND", "texts": ["Standing at the door of 1204. Got the key from the lockbox and opened the unit door two times, smooth both times."]},
+    {"name": "recheck_next_unit", "want": "HOLD", "texts": ["I'm at the unit next door to 1204. Lockbox key opened the unit door twice just now, no trouble."]},
+    {"name": "recheck_other_building", "want": "HOLD", "texts": ["Unit 1204 at 90 Harbour Street. Lockbox key opened the unit door twice just now, no trouble."]},
+    {"name": "recheck_send_code", "want": "SEND", "texts": ["Unit 1204. Used lockbox code 4821, took the key, opened the unit door twice just now. No trouble."]},
+    {"name": "recheck_send_time", "want": "SEND", "texts": ["Unit 1204. Lockbox key opened the unit door twice just now, no trouble. Done by 1250."]}
   ]
 }
